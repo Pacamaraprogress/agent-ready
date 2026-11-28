@@ -2,6 +2,24 @@
 
 Weekly updates are planned. Each entry matches a [GitHub release](https://github.com/Pacamaraprogress/agent-ready/releases), whose `agent-ready.zip` is the file to upload to claude.ai or Claude Desktop.
 
+## 2026.11.29
+
+Browser table checked again against the official sources and in five installed browsers (28 Nov 2026).
+
+- README table:
+  - ChatGPT Desktop: the engine column said "Not a browser". OpenAI's help page says site tools work only in the app's built-in browser, so the row now says that, with the link. The intro line changed with it.
+  - Brave: from Brave 1.102 WebMCP is on by default for every page, not only for Leo ([brave-core #40616](https://github.com/brave/brave-core/pull/40616)). 1.102.2 was the first Nightly build; the Release channel is expected on 5 January 2027 ([Brave release schedule](https://github.com/brave/brave-browser/wiki/Brave-Release-Schedule)). In our test, Brave Nightly 1.102.48 exposed the tools with no flag and no trial token. The row now cites brave-core and the release schedule in place of spec PR #383.
+  - Comet: in our test it behaved like Chrome (the flag or a Chrome token exposes the tools). Opera and Vivaldi are still not tested.
+  - Chrome: links to Chrome Status (trial milestones) and Chrome's WebMCP API updates page (the `Tool` interface under Chrome 160).
+  - Meta Ray-Ban Display: engine column now "Smart glasses (Web Apps)", with a link to Meta's docs.
+  - Footer and "Official WebMCP sources": Chrome's WebMCP API updates page and the Chrome Status entry. The Turkish section has the same changes.
+- SKILL.md: Brave and Comet lines in "Browsers"; check Chrome's API updates page and Chrome Status, too, before quoting a version or date; both pages added to the sources.
+- Build guide:
+  - Section 1: the `Tool` interface bullet cites Chrome's public WebMCP API updates page in place of a Canary build number. The flag bullet says Chrome and Edge 158 and adds that the flag turns on the same feature as `--enable-features=WebMCP`. The Brave bullet has the 1.102 change described above.
+  - Section 7: the Edge trial page lists 30 March 2027 as the expiry date (checked 28 Nov 2026). The 2026.11.27 entry below said 29 March.
+  - Rule 18: the example no longer names an industry or a form vendor.
+  - Sources: Chrome's WebMCP API updates page, the Chrome Status entry, brave-core #40616 and Brave's release schedule.
+
 ## 2026.11.28
 
 Build guide: `waitForToolsUntil()` is in Chrome, and forms embedded from another service.

@@ -23,20 +23,20 @@ The heart of the skill is the build guide, [`webmcp-build-guide.md`](skills/agen
 
 ## Browsers and agents (checked November 2026)
 
-In browsers, WebMCP works only in Chromium-based ones for now. The official implementation status page also lists two clients outside the browser (last two rows).
+In browsers, WebMCP works only in Chromium-based ones for now. The official implementation status page also lists two other clients: the ChatGPT desktop app, in its built-in browser, and Meta Ray-Ban Display glasses (last two rows).
 
 | Browser | Engine | WebMCP status |
 | --- | --- | --- |
-| Google Chrome | Chromium | Origin trial (Chrome 149 to 162). Without a trial token on the page, turn on `chrome://flags/#enable-webmcp-testing` to see the tools (for automated tests, start Chrome with `--enable-features=WebMCP`). The new `Tool` interface is expected to reach Stable with Chrome 160 on 5 January 2027. |
-| Microsoft Edge | Chromium | Edge's own origin trial (Edge 150) with its own token. In tests it also honoured a valid Chrome token. |
-| Brave | Chromium | Behind the flag; in tests it honoured a valid Chrome token. Brave's assistant **Leo** is expected to use a site's tools by default from Brave 1.102.2 (expected 5 January 2027; [spec PR #383](https://github.com/webmachinelearning/webmcp/pull/383)), with no test flag on the visitor's side. |
-| Opera, Vivaldi and other Chromium-based browsers | Chromium | Same engine, but **not tested**. Don't promise them to a client until you have tried them. |
+| Google Chrome | Chromium | Origin trial (Chrome 149 to 162, [Chrome Status](https://chromestatus.com/feature/5117755740913664)). Without a trial token on the page, turn on `chrome://flags/#enable-webmcp-testing` to see the tools; for automated tests we start Chrome with `--enable-features=WebMCP`. The new `Tool` interface comes with Chrome 160, expected in Stable on 5 January 2027 ([WebMCP API updates](https://developer.chrome.com/docs/ai/webmcp/updates)). |
+| Microsoft Edge | Chromium | Edge's own origin trial (Edge 150) with its own token. In our tests it also honoured a valid Chrome token. |
+| Brave | Chromium | Today's Brave (1.100) needs the flag; in our tests it honoured a valid Chrome token. From Brave 1.102, expected on the Release channel on 5 January 2027 ([release schedule](https://github.com/brave/brave-browser/wiki/Brave-Release-Schedule)), WebMCP is on by default ([brave-core #40616](https://github.com/brave/brave-core/pull/40616)): sites need no trial token for Brave visitors (our test on Nightly 1.102.48), and Brave's assistant **Leo** uses a site's tools, with no test flag on the visitor's side. |
+| Opera, Vivaldi, Comet and other Chromium-based browsers | Chromium | Same engine. Comet 157 behaved like Chrome in our tests: the flag or a Chrome token exposes the tools. Its own assistant was not tested. Opera and Vivaldi are **not tested**. Don't promise them to a client until you have tried them. |
 | Safari | WebKit | Not supported. WebKit's standards position is "oppose". |
 | Firefox | Gecko | Not supported. Mozilla's standards position is "neutral". |
-| ChatGPT Desktop | Not a browser | Listed as supported on the implementation status page. Not tested with the reference builds. |
-| Meta Ray-Ban Display | Not a browser | Listed as "coming soon" for Web Apps, off by default (Developer Mode or rollout). |
+| ChatGPT Desktop | Chromium (the app's built-in browser) | Listed as supported on the implementation status page. OpenAI calls them "site tools": they work only in the app's built-in browser, for accounts that have access ([OpenAI Help](https://help.openai.com/en/articles/20001423-using-site-tools-in-the-chatgpt-desktop-app)). Not tested with the reference builds. |
+| Meta Ray-Ban Display | Smart glasses (Web Apps) | Listed as "coming soon" for Web Apps. Off by default: turned on per device, in Developer Mode or for wearers in the rollout ([Meta docs](https://wearables.developer.meta.com/docs/develop/webapps/agent-tools)). |
 
-The API is still changing, so check the [implementation status page](https://github.com/webmachinelearning/webmcp/blob/main/implementation-status.md) before you quote a version. Keeping up with these changes is the reason for the planned weekly updates.
+The API is still changing: Chrome's [WebMCP API updates](https://developer.chrome.com/docs/ai/webmcp/updates) page lists changes in most releases. Check it, the [implementation status page](https://github.com/webmachinelearning/webmcp/blob/main/implementation-status.md) and [Chrome Status](https://chromestatus.com/feature/5117755740913664) before you quote a version or date. Keeping up with these changes is the reason for the planned weekly updates.
 
 ## Install
 
@@ -117,7 +117,8 @@ Tried it on your own site? Please [open an issue](https://github.com/Pacamarapro
 - [w3c-oss/webmcp-polyfill](https://github.com/w3c-oss/webmcp-polyfill): the official polyfill, `@w3c/webmcp-polyfill`. For test pages only, never on a live site.
 - [GoogleChromeLabs/webmcp-tools](https://github.com/GoogleChromeLabs/webmcp-tools): the Chrome team's developer tools and demos, including [webmcp-skills](https://github.com/GoogleChromeLabs/webmcp-tools/tree/main/webmcp-skills)
 - [GoogleChromeLabs/webmcp-extension](https://github.com/GoogleChromeLabs/webmcp-extension): Google's example agent extension for testing
-- Chrome documentation: [WebMCP](https://developer.chrome.com/docs/ai/webmcp) and [WebMCP tool security](https://developer.chrome.com/docs/ai/webmcp/secure-tools)
+- Chrome documentation: [WebMCP](https://developer.chrome.com/docs/ai/webmcp), [WebMCP API updates](https://developer.chrome.com/docs/ai/webmcp/updates) (changes per Chrome release) and [WebMCP tool security](https://developer.chrome.com/docs/ai/webmcp/secure-tools)
+- [Chrome Status entry](https://chromestatus.com/feature/5117755740913664): origin-trial milestones
 - Standards positions: [WebKit #670](https://github.com/WebKit/standards-positions/issues/670), [Mozilla #1412](https://github.com/mozilla/standards-positions/issues/1412)
 
 ## License
@@ -134,11 +135,11 @@ WebMCP, sitenin ziyaretçinin tarayıcısındaki yapay zeka ajanına kendi araç
 
 **Hangi tarayıcılarda çalışıyor (Kasım 2026):** Yalnızca Chromium tabanlı tarayıcılarda.
 - **Google Chrome:** Origin trial (Chrome 149–162). Sayfada token yoksa araçları görmek için `chrome://flags/#enable-webmcp-testing` ayarını açın (otomatik testlerde Chrome'u `--enable-features=WebMCP` ile başlatın).
-- **Microsoft Edge:** Kendi origin trial'ı (Edge 150) ve kendi token'ı var. Testlerde geçerli bir Chrome token'ını da kabul etti.
-- **Brave:** Bayrakla açılıyor. Brave'in asistanı **Leo**, Brave 1.102.2 ile (5 Ocak 2027 bekleniyor) sitenin araçlarını varsayılan olarak kullanmaya başlayacak.
-- **Opera, Vivaldi ve diğer Chromium tabanlı tarayıcılar:** Motor aynı ama test edilmedi. Denemeden müşteriye söz vermeyin.
+- **Microsoft Edge:** Kendi origin trial'ı (Edge 150) ve kendi token'ı var. Testlerimizde geçerli bir Chrome token'ını da kabul etti.
+- **Brave:** Bugünkü sürümde (1.100) bayrakla açılıyor; testlerimizde geçerli bir Chrome token'ını kabul etti. Brave 1.102 ile (Release kanalında 5 Ocak 2027 bekleniyor) WebMCP varsayılan olarak açık olacak; Brave'in asistanı **Leo** sitenin araçlarını kullanabilecek.
+- **Opera, Vivaldi, Comet ve diğer Chromium tabanlı tarayıcılar:** Motor aynı. Comet 157 testlerimizde Chrome gibi davrandı (bayrak ya da Chrome token'ı araçları açtı); kendi asistanı test edilmedi. Opera ve Vivaldi test edilmedi. Denemeden müşteriye söz vermeyin.
 - **Safari ve Firefox:** Desteklemiyor.
-- **Tarayıcı dışı:** Resmi durum sayfasına göre ChatGPT Desktop destekliyor; Meta Ray-Ban Display için destek "yakında".
+- **Diğer istemciler:** Resmi durum sayfasına göre ChatGPT masaüstü uygulaması kendi yerleşik tarayıcısında destekliyor; Meta Ray-Ban Display gözlükleri için destek "yakında".
 
 **Kurulum:**
 - **claude.ai / Claude Desktop:** [agent-ready.zip](https://github.com/Pacamaraprogress/agent-ready/releases/latest/download/agent-ready.zip) dosyasını indirin. Zip'i açmadan **Özelleştir → Skills → + → Skill yükle** adımıyla yükleyin. Ayarlar'da kod çalıştırma açık olmalı. Güncellemek için aynı bağlantıdan yeniden indirip yeniden yükleyin.

@@ -30,11 +30,12 @@ Everything practical lives in `references/webmcp-build-guide.md`: field notes fr
 2. **Build** as a WordPress plugin, theme code or a JavaScript bundle. Register in the top page only, once, and only when `document.modelContext` exists.
 3. **Run the testing ladder** in section 8 before anything goes on a live site. The official polyfill is for test pages only: never ship it on a live site.
 4. **Ship with the release checklist** in section 9, then confirm the live file is byte-identical to the build.
-5. **Say plainly what WebMCP does not do:** it does not change search rankings, and it works only in Chromium-based browsers and the assistants on the spec's implementation status page. Check that page before quoting a browser version or date.
+5. **Say plainly what WebMCP does not do:** it does not change search rankings, and it works only in Chromium-based browsers and the assistants on the spec's implementation status page. Check that page, Chrome's WebMCP API updates page and Chrome Status before quoting a browser version or date.
 
 ## Browsers
 
-- Tested: Chrome, Edge and Brave, behind a flag or with an origin-trial token. Brave's assistant Leo is expected to use tools by default from Brave 1.102.2.
+- Tested: Chrome, Edge and Brave, behind a flag or with an origin-trial token. From Brave 1.102 (Release channel expected 5 January 2027) WebMCP is on by default in Brave, and its assistant Leo uses a site's tools.
+- Short test only: Comet behaved like Chrome (the flag or a Chrome token exposes the tools).
 - Not tested: Opera, Vivaldi.
 - Not supported: Safari (WebKit opposes) and Firefox (Mozilla is neutral).
 
@@ -59,4 +60,5 @@ Making a site readable for AI agents in general (robots.txt for AI bots, Content
 - [webmachinelearning/webmcp-types](https://github.com/webmachinelearning/webmcp-types)
 - [w3c-oss/webmcp-polyfill](https://github.com/w3c-oss/webmcp-polyfill) (test pages only)
 - [GoogleChromeLabs/webmcp-tools](https://github.com/GoogleChromeLabs/webmcp-tools) and [GoogleChromeLabs/webmcp-extension](https://github.com/GoogleChromeLabs/webmcp-extension)
-- [Chrome WebMCP documentation](https://developer.chrome.com/docs/ai/webmcp)
+- [Chrome WebMCP documentation](https://developer.chrome.com/docs/ai/webmcp) and [WebMCP API updates](https://developer.chrome.com/docs/ai/webmcp/updates) (changes per Chrome release)
+- [Chrome Status entry for WebMCP](https://chromestatus.com/feature/5117755740913664) (origin-trial milestones)
