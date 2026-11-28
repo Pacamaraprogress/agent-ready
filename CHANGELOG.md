@@ -2,6 +2,19 @@
 
 Weekly updates are planned. Each entry matches a [GitHub release](https://github.com/Pacamaraprogress/agent-ready/releases), whose `agent-ready.zip` is the file to upload to claude.ai or Claude Desktop.
 
+## 2026.11.28
+
+Build guide: `waitForToolsUntil()` is in Chrome, and forms embedded from another service.
+
+- Section 1: `waitForToolsUntil()` is in Chrome from version 160 ([Chrome for Developers, "Signal tool readiness"](https://developer.chrome.com/docs/ai/webmcp/imperative-api), updated 26 Nov 2026). It can be called more than once; tools count as ready once every promise has settled, or after 10 seconds. It throws `NotAllowedError` where the tools feature is not allowed and `InvalidStateError` in a document that is not fully active, so wrap it in `try`. Also the open question in [issue #328](https://github.com/webmachinelearning/webmcp/issues/328) (by which point in page loading a page must call it), what it means for footer loaders, and load timings from three live sites.
+- Section 5: a loader pattern. The footer loader calls `waitForToolsUntil()` where it exists and hands the promise's resolver to the tools file, which settles it once every registration has settled; the script's load or error event settles it if the tools file never takes it over.
+- Section 8: how to test the readiness signal before a browser has it (stand-in pages in `node:vm`, then real Chrome with a stand-in `document.modelContext`). Section 9: a release-checklist line for it.
+- Rules 18 and 19, a form embedded from another service (a CRM's form in a frame):
+  - Before a tool opens another page, read that page (one GET, DOMParser) and say in the answer whether its form can be filled. If the page cannot be read, say an embedded form would have to be filled in by the user.
+  - Read every address attribute of a frame: lazy-loading plugins set `src="about:blank"` and keep the real address in `data-lazy-src`.
+  - Tools now register before the page is fully read, so look again for the form while the page is loading (up to 10 s), and for up to 3 s more while an embedded form's frame is on the page but hidden: one embed script moves its frame into a new box that stays hidden for about half a second after the page loads.
+- Sources: Chrome's "Signal tool readiness" page and issue #328.
+
 ## 2026.11.27
 
 - Build guide, section 7: how to get the origin-trial tokens. Links to the Chrome and Edge WebMCP trial registration pages, the sign-in each asks for (Google account for Chrome, GitHub for Edge), the `origin-trial` meta tag and the `Origin-Trial` response header, and how Chrome renewals work. Edge's trial page lists 29 March 2027 as its expiry date. Checked against Chrome's and Microsoft's own pages on 26 Nov 2026; the three pages are now in Sources.
