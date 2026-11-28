@@ -2,6 +2,12 @@
 
 Weekly updates are planned. Each entry matches a [GitHub release](https://github.com/Pacamaraprogress/agent-ready/releases), whose `agent-ready.zip` is the file to upload to claude.ai or Claude Desktop.
 
+## 2026.11.31
+
+Tool readiness: one failed registration must not end the wait.
+
+- Build guide, section 5 (the tools file's `announceToolsReady()`): use `Promise.allSettled()`, not `Promise.all()`, over the registration promises behind `waitForToolsUntil()`. `Promise.all()` rejects at the first failed registration, which ends the wait while the other tools are still registering. Anything that handles a failure, such as retrying a fetch a tool needs before it registers, goes inside the promise passed to the wait, so the wait covers it too.
+
 ## 2026.11.30
 
 Build counts brought up to date.
