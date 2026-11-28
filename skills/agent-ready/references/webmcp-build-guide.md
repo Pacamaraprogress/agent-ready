@@ -1,6 +1,6 @@
 # WebMCP build guide (field notes)
 
-What was learned building, testing and shipping WebMCP tools on live sites: six WordPress builds (five plugins, with 15, 13, 11, 10 and 7 tools, and a mu-plugin) and one Next.js build. Everything here was seen in practice between October and November 2026. Version numbers and trial dates move, so re-check them before quoting.
+What was learned building, testing and shipping WebMCP tools on live sites: seven WordPress builds (six plugins, with 15, 13, 11, 11, 10 and 7 tools, and a mu-plugin) and one Next.js build. Everything here was seen in practice between October and November 2026. Version numbers and trial dates move, so re-check them before quoting.
 
 Read this when the user wants to build, review, test or ship WebMCP tools. Build them when the site has a visitor journey an agent could serve: find a location, get a price range, search products, start a request. For making a site readable for AI agents in general (robots.txt for AI bots, llms.txt, Markdown for agents, MCP Server Cards), use the agent-readiness skill ([github.com/Pacamaraprogress/agent-readiness](https://github.com/Pacamaraprogress/agent-readiness)).
 

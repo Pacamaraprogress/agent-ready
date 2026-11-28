@@ -2,6 +2,13 @@
 
 Weekly updates are planned. Each entry matches a [GitHub release](https://github.com/Pacamaraprogress/agent-ready/releases), whose `agent-ready.zip` is the file to upload to claude.ai or Claude Desktop.
 
+## 2026.11.30
+
+Build counts brought up to date.
+
+- README, plugin and marketplace descriptions: field notes from eight real builds (seven for WordPress, one for Next.js), five of them on live sites. The eighth is a WordPress plugin with 11 tools, live since 26 Nov 2026.
+- Build guide, opening line: seven WordPress builds (six plugins, with 15, 13, 11, 11, 10 and 7 tools, and a mu-plugin) and one Next.js build.
+
 ## 2026.11.29
 
 Browser table checked again against the official sources and in five installed browsers (28 Nov 2026).

@@ -8,7 +8,7 @@ A free Claude skill for **building WebMCP tools for websites**, whether the site
 
 WebMCP lets a web page give the AI agent in a visitor's browser a set of tools. Examples: "find the nearest location", "what are this product's dimensions", "fill in the quote form for me". The agent then answers from the site's own content and lands on the right page or form, instead of guessing from a screenshot. The [specification](https://webmachinelearning.github.io/webmcp/) is a draft of the W3C Web Machine Learning Community Group. Chrome runs it as an origin trial today.
 
-This skill holds field notes from seven real WebMCP builds made in October and November 2026: six for WordPress and one for Next.js, four of them running on live sites. With it, Claude can plan, build, review, test and ship WebMCP tools for any site you work on (most of the notes come from WordPress builds).
+This skill holds field notes from eight real WebMCP builds made in October and November 2026: seven for WordPress and one for Next.js, five of them running on live sites. With it, Claude can plan, build, review, test and ship WebMCP tools for any site you work on (most of the notes come from WordPress builds).
 
 ## What the skill covers
 
