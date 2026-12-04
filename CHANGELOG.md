@@ -2,6 +2,17 @@
 
 Weekly updates are planned. Each entry matches a [GitHub release](https://github.com/Pacamaraprogress/agent-ready/releases), whose `agent-ready.zip` is the file to upload to claude.ai or Claude Desktop.
 
+## 2026.12.4
+
+Notes from the WebMCP spec repository, early December 2026.
+
+- Build guide, section 1: the generic tool calling explainer (merged 2 Dec 2026) is a proposal, not spec text and not in any browser: `window.toolManager.registerTool()` with the description, schemas and hints grouped under `naturalLanguageProperties`, a `user-agent-tools` permission policy, and thrown errors passed on to the model. Nothing changes until it reaches the spec and Chrome's updates page; keep every `registerTool()` call behind one helper so a move is one edit.
+- Build guide, section 1: any script in the page (a tag manager, a chat widget) can register tools or rewrite the site's own (issue #394, no protection yet). The after-install check should compare the page's whole tool list with the build's own list.
+- Rule 7: when nothing matches, say why and what to try, so the agent does not read an empty list as "the site has none of this" (issue #402).
+- Rule 9: a fixed list of allowed values comes from what the current page accepts, not from every page the tool runs on (issue #402).
+- Tool hints: an open spec PR (#407) drops the false defaults, so a hint left out would read as "not set". The rule is unchanged: write only the hints that are true.
+- Four sources added: the explainer, issues #402 and #394, PR #407.
+
 ## 2026.11.31
 
 Tool readiness: one failed registration must not end the wait.
