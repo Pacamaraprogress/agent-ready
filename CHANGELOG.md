@@ -2,6 +2,15 @@
 
 Weekly updates are planned. Each entry matches a [GitHub release](https://github.com/Pacamaraprogress/agent-ready/releases), whose `agent-ready.zip` is the file to upload to claude.ai or Claude Desktop.
 
+## 2026.12.6
+
+Notes from the WebMCP spec repository, 4 to 6 December 2026.
+
+- Tool hints: the open spec PR #407 (drop the false defaults) was argued against on 4 Dec (issue #53), and making the current hints required came up instead. The rule is unchanged: write only the hints that are true. If the hints become required, every tool needs all three, so set them where the tool is defined.
+- Build guide, section 1: a draft spec PR (#408) moves `getTools()` from `document.modelContext` to `window.getTools()`. Only agents and test scripts call it; list the tools through one helper in test scripts so the move is one edit.
+- Build guide, section 1 (issue #328): a page that registers its tools during hydration, after DOMContentLoaded, needs a small inline script in `<head>` to call `waitForToolsUntil()`. Tools that are ready are registered, not necessarily able to read the page: after a view change, a tool waits inside `execute` for what it reads. The cutoff is still open.
+- Two sources added: PR #408 and issue #53.
+
 ## 2026.12.4
 
 Notes from the WebMCP spec repository, early December 2026.
