@@ -2,6 +2,19 @@
 
 Weekly updates are planned. Each entry matches a [GitHub release](https://github.com/Pacamaraprogress/agent-ready/releases), whose `agent-ready.zip` is the file to upload to claude.ai or Claude Desktop.
 
+## 2026.12.17
+
+**WebMCP tools have to move to a new API.** On 14 December 2026 the spec moved tool registration from `document.modelContext` to `window.toolManager`. Chrome plans to ship the new API before Chrome 166 and to end the trial of the old one with that version (Stable due 30 March 2027). Today's tools keep working until then.
+
+- Build guide, section 1: new part, "Moving to `window.toolManager`": what changed, the dates, six steps, and loader and registration code that works on both APIs. Tried in Chrome 159 with the old API for real and the new one as a stand-in, because no released browser had it on that day. No live site uses the pattern yet.
+- Build guide, rule 24: every tool needs an `outputSchema` in the new API. `{ type: 'object' }` is the least that counts; a detailed schema is still only worth it where the answer feeds another tool or holds many fields.
+- Corrected: the Chrome trial runs to Chrome 166, not 162, and the new API is now in the spec and in Chrome's code behind a flag (the guide still said "not in any browser").
+- Opera: its built-in assistants use a site's tools since 10 December 2026. Not tested with the reference builds.
+- Build guide, new rules 26 to 29, from Chrome's best practices and imperative API pages: register all tools or none, name a tool that only starts something `initiate_…`, write descriptions in positive words, and give the answer before the page changes.
+- Build guide, rule 5: declarative forms in Chrome 158. A field hidden with CSS is still offered to the agent as a parameter, and a form without `toolautosubmit` waits for the visitor's Submit.
+- Build guide, sections 6, 8 and 9: clear the caches after the plugin update has finished, compare the version of the route and of the home page before the after-install checks, and note the webmcp-evals version with every result. Three new checklist lines.
+- README and SKILL.md: the same facts, in English and Turkish (README).
+
 ## 2026.12.6
 
 Notes from the WebMCP spec repository, 4 to 6 December 2026.

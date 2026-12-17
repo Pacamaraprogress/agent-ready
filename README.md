@@ -15,26 +15,30 @@ This skill holds field notes from eight real WebMCP builds made in October and N
 The heart of the skill is the build guide, [`webmcp-build-guide.md`](skills/agent-ready/references/webmcp-build-guide.md):
 
 - **Plan:** the visitor journeys worth a tool, and a topic map for high-intent questions.
-- **Design:** read-only tools first, and a form is never submitted on the visitor's behalf. The three tool hints (read-only, consequential, untrusted content), `outputSchema` with an error branch that matches too, and tools that never throw.
+- **Design:** read-only tools first, and a form is never submitted on the visitor's behalf. The three tool hints (read-only, consequential, untrusted content), an `outputSchema` for every tool, and tools that never throw.
 - **Build:** reading answers from the site's own pages, and the WordPress traps (page builders, password-protected pages, caching).
 - **Secure:** a security pass for the route that serves the answers.
 - **Measure:** counting tool use in GA4 through Tag Manager.
 - **Ship:** the origin-trial token, a testing ladder, a release checklist, page speed, and how to work with the site owner.
+- **Move to the new API:** the steps for taking a site's tools from `document.modelContext` to `window.toolManager`, with code that works on both.
 
-## Browsers and agents (checked November 2026)
+## Browsers and agents (checked November 2026; Chrome and Opera 17 December 2026)
 
 In browsers, WebMCP works only in Chromium-based ones for now. The official implementation status page also lists two other clients: the ChatGPT desktop app, in its built-in browser, and Meta Ray-Ban Display glasses (last two rows).
 
 | Browser | Engine | WebMCP status |
 | --- | --- | --- |
-| Google Chrome | Chromium | Origin trial (Chrome 149 to 162, [Chrome Status](https://chromestatus.com/feature/5117755740913664)). Without a trial token on the page, turn on `chrome://flags/#enable-webmcp-testing` to see the tools; for automated tests we start Chrome with `--enable-features=WebMCP`. The new `Tool` interface comes with Chrome 160, expected in Stable on 5 January 2027 ([WebMCP API updates](https://developer.chrome.com/docs/ai/webmcp/updates)). |
+| Google Chrome | Chromium | Origin trial (Chrome 149 to 166, [Chrome Status](https://chromestatus.com/feature/5117755740913664)). Without a trial token on the page, turn on `chrome://flags/#enable-webmcp-testing` to see the tools; for automated tests we start Chrome with `--enable-features=WebMCP`. The new `Tool` interface comes with Chrome 160, expected in Stable on 5 January 2027 ([WebMCP API updates](https://developer.chrome.com/docs/ai/webmcp/updates)). |
 | Microsoft Edge | Chromium | Edge's own origin trial (Edge 150) with its own token. In our tests it also honoured a valid Chrome token. |
 | Brave | Chromium | Today's Brave (1.100) needs the flag; in our tests it honoured a valid Chrome token. From Brave 1.102, expected on the Release channel on 5 January 2027 ([release schedule](https://github.com/brave/brave-browser/wiki/Brave-Release-Schedule)), WebMCP is on by default ([brave-core #40616](https://github.com/brave/brave-core/pull/40616)): sites need no trial token for Brave visitors (our test on Nightly 1.102.48), and Brave's assistant **Leo** uses a site's tools, with no test flag on the visitor's side. |
-| Opera, Vivaldi, Comet and other Chromium-based browsers | Chromium | Same engine. Comet 157 behaved like Chrome in our tests: the flag or a Chrome token exposes the tools. Its own assistant was not tested. Opera and Vivaldi are **not tested**. Don't promise them to a client until you have tried them. |
+| Opera (One, GX, Air, Neon) | Chromium | Since 10 December 2026 Opera's built-in assistants, Opera AI and Neon Chat, use a site's tools ([Opera's announcement](https://blogs.opera.com/news/2026/12/opera-is-the-first-browser-company-to-let-its-built-in-ai-work-with-websites-ai-tools-through-webmcp/)). **Not tested** with the reference builds. |
+| Vivaldi, Comet and other Chromium-based browsers | Chromium | Same engine. Comet 157 behaved like Chrome in our tests: the flag or a Chrome token exposes the tools. Its own assistant was not tested. Vivaldi is **not tested**. Don't promise a browser to a client until you have tried it. |
 | Safari | WebKit | Not supported. WebKit's standards position is "oppose". |
 | Firefox | Gecko | Not supported. Mozilla's standards position is "neutral". |
 | ChatGPT Desktop | Chromium (the app's built-in browser) | Listed as supported on the implementation status page. OpenAI calls them "site tools": they work only in the app's built-in browser, for accounts that have access ([OpenAI Help](https://help.openai.com/en/articles/20001423-using-site-tools-in-the-chatgpt-desktop-app)). Not tested with the reference builds. |
 | Meta Ray-Ban Display | Smart glasses (Web Apps) | Listed as "coming soon" for Web Apps. Off by default: turned on per device, in Developer Mode or for wearers in the rollout ([Meta docs](https://wearables.developer.meta.com/docs/develop/webapps/agent-tools)). |
+
+**Tools have to move to a new API.** On 14 December 2026 the spec moved tool registration from `document.modelContext` to `window.toolManager`, where every tool also needs an `outputSchema`. Chrome plans to ship the new API before Chrome 166 and to end the trial of the old one with that version, due in Stable on 30 March 2027 ([announcement](https://groups.google.com/a/chromium.org/g/blink-dev/c/OMJgebyjV8E)). Today's tools keep working until then. The steps are in section 1 of the [build guide](skills/agent-ready/references/webmcp-build-guide.md).
 
 The API is still changing: Chrome's [WebMCP API updates](https://developer.chrome.com/docs/ai/webmcp/updates) page lists changes in most releases. Check it, the [implementation status page](https://github.com/webmachinelearning/webmcp/blob/main/implementation-status.md) and [Chrome Status](https://chromestatus.com/feature/5117755740913664) before you quote a version or date. Keeping up with these changes is the reason for the planned weekly updates.
 
@@ -133,13 +137,16 @@ Tried it on your own site? Please [open an issue](https://github.com/Pacamarapro
 
 WebMCP, sitenin ziyaretçinin tarayıcısındaki yapay zeka ajanına kendi araçlarını sunmasını sağlar. Örneğin "en yakın şube hangisi", "bu ürünün ölçüleri ne" ya da "teklif formunu doldur". Ajan tahmin etmek yerine sitenin kendi içeriğinden cevap verir. Skill'in içinde canlı sitelerde yapılmış WebMCP kurulumlarından çıkan notlar var: araç tasarım kuralları, WordPress tuzakları, güvenlik kontrolü, GA4'te ölçüm, test merdiveni ve sürüm kontrol listesi.
 
-**Hangi tarayıcılarda çalışıyor (Kasım 2026):** Yalnızca Chromium tabanlı tarayıcılarda.
-- **Google Chrome:** Origin trial (Chrome 149–162). Sayfada token yoksa araçları görmek için `chrome://flags/#enable-webmcp-testing` ayarını açın (otomatik testlerde Chrome'u `--enable-features=WebMCP` ile başlatın).
+**Hangi tarayıcılarda çalışıyor (Kasım 2026; Chrome ve Opera 17 Aralık 2026):** Yalnızca Chromium tabanlı tarayıcılarda.
+- **Google Chrome:** Origin trial (Chrome 149–166). Sayfada token yoksa araçları görmek için `chrome://flags/#enable-webmcp-testing` ayarını açın (otomatik testlerde Chrome'u `--enable-features=WebMCP` ile başlatın).
 - **Microsoft Edge:** Kendi origin trial'ı (Edge 150) ve kendi token'ı var. Testlerimizde geçerli bir Chrome token'ını da kabul etti.
 - **Brave:** Bugünkü sürümde (1.100) bayrakla açılıyor; testlerimizde geçerli bir Chrome token'ını kabul etti. Brave 1.102 ile (Release kanalında 5 Ocak 2027 bekleniyor) WebMCP varsayılan olarak açık olacak; Brave'in asistanı **Leo** sitenin araçlarını kullanabilecek.
-- **Opera, Vivaldi, Comet ve diğer Chromium tabanlı tarayıcılar:** Motor aynı. Comet 157 testlerimizde Chrome gibi davrandı (bayrak ya da Chrome token'ı araçları açtı); kendi asistanı test edilmedi. Opera ve Vivaldi test edilmedi. Denemeden müşteriye söz vermeyin.
+- **Opera (One, GX, Air, Neon):** 10 Aralık 2026'dan beri yerleşik asistanları Opera AI ve Neon Chat sitenin araçlarını kullanıyor ([Opera'nın duyurusu](https://blogs.opera.com/news/2026/12/opera-is-the-first-browser-company-to-let-its-built-in-ai-work-with-websites-ai-tools-through-webmcp/)). Biz test etmedik.
+- **Vivaldi, Comet ve diğer Chromium tabanlı tarayıcılar:** Motor aynı. Comet 157 testlerimizde Chrome gibi davrandı (bayrak ya da Chrome token'ı araçları açtı); kendi asistanı test edilmedi. Vivaldi test edilmedi. Denemeden müşteriye söz vermeyin.
 - **Safari ve Firefox:** Desteklemiyor.
 - **Diğer istemciler:** Resmi durum sayfasına göre ChatGPT masaüstü uygulaması kendi yerleşik tarayıcısında destekliyor; Meta Ray-Ban Display gözlükleri için destek "yakında".
+
+**Araçların yeni API'ye taşınması gerekiyor:** Spec, 14 Aralık 2026'da araç kaydını `document.modelContext`'ten `window.toolManager`'a taşıdı; yeni API'de her aracın bir `outputSchema`'sı olmak zorunda. Chrome yeni API'yi 166 sürümünden önce yayınlamayı, eskisinin denemesini de bu sürümle (Stable: 30 Mart 2027) bitirmeyi planlıyor. Bugünkü araçlar o zamana kadar çalışmaya devam ediyor. Adımlar, kurulum rehberinin 1. bölümünde.
 
 **Kurulum:**
 - **claude.ai / Claude Desktop:** [agent-ready.zip](https://github.com/Pacamaraprogress/agent-ready/releases/latest/download/agent-ready.zip) dosyasını indirin. Zip'i açmadan **Özelleştir → Skills → + → Skill yükle** adımıyla yükleyin. Ayarlar'da kod çalıştırma açık olmalı. Güncellemek için aynı bağlantıdan yeniden indirip yeniden yükleyin.
