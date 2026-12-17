@@ -2,6 +2,13 @@
 
 Weekly updates are planned. Each entry matches a [GitHub release](https://github.com/Pacamaraprogress/agent-ready/releases), whose `agent-ready.zip` is the file to upload to claude.ai or Claude Desktop.
 
+## 2026.12.18
+
+Two corrected facts, both checked on 17 December 2026:
+
+- Build guide, section 7: Microsoft's page now lists 25 May 2027 as the end of Edge's origin trial. The guide still said 30 March 2027. A token you already have keeps the expiry date it was issued with.
+- README, English and Turkish: today's Brave is 1.101, not 1.100. It still needs the flag; we tested it again without and with the flag.
+
 ## 2026.12.17
 
 **WebMCP tools have to move to a new API.** On 14 December 2026 the spec moved tool registration from `document.modelContext` to `window.toolManager`. Chrome plans to ship the new API before Chrome 166 and to end the trial of the old one with that version (Stable due 30 March 2027). Today's tools keep working until then.

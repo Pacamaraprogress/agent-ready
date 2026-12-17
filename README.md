@@ -22,7 +22,7 @@ The heart of the skill is the build guide, [`webmcp-build-guide.md`](skills/agen
 - **Ship:** the origin-trial token, a testing ladder, a release checklist, page speed, and how to work with the site owner.
 - **Move to the new API:** the steps for taking a site's tools from `document.modelContext` to `window.toolManager`, with code that works on both.
 
-## Browsers and agents (checked November 2026; Chrome and Opera 17 December 2026)
+## Browsers and agents (checked November 2026; Chrome, Brave and Opera 17 December 2026)
 
 In browsers, WebMCP works only in Chromium-based ones for now. The official implementation status page also lists two other clients: the ChatGPT desktop app, in its built-in browser, and Meta Ray-Ban Display glasses (last two rows).
 
@@ -30,7 +30,7 @@ In browsers, WebMCP works only in Chromium-based ones for now. The official impl
 | --- | --- | --- |
 | Google Chrome | Chromium | Origin trial (Chrome 149 to 166, [Chrome Status](https://chromestatus.com/feature/5117755740913664)). Without a trial token on the page, turn on `chrome://flags/#enable-webmcp-testing` to see the tools; for automated tests we start Chrome with `--enable-features=WebMCP`. The new `Tool` interface comes with Chrome 160, expected in Stable on 5 January 2027 ([WebMCP API updates](https://developer.chrome.com/docs/ai/webmcp/updates)). |
 | Microsoft Edge | Chromium | Edge's own origin trial (Edge 150) with its own token. In our tests it also honoured a valid Chrome token. |
-| Brave | Chromium | Today's Brave (1.100) needs the flag; in our tests it honoured a valid Chrome token. From Brave 1.102, expected on the Release channel on 5 January 2027 ([release schedule](https://github.com/brave/brave-browser/wiki/Brave-Release-Schedule)), WebMCP is on by default ([brave-core #40616](https://github.com/brave/brave-core/pull/40616)): sites need no trial token for Brave visitors (our test on Nightly 1.102.48), and Brave's assistant **Leo** uses a site's tools, with no test flag on the visitor's side. |
+| Brave | Chromium | Today's Brave (1.101) needs the flag; in our earlier tests Brave honoured a valid Chrome token. From Brave 1.102, expected on the Release channel on 5 January 2027 ([release schedule](https://github.com/brave/brave-browser/wiki/Brave-Release-Schedule)), WebMCP is on by default ([brave-core #40616](https://github.com/brave/brave-core/pull/40616)): sites need no trial token for Brave visitors (our test on Nightly 1.102.48), and Brave's assistant **Leo** uses a site's tools, with no test flag on the visitor's side. |
 | Opera (One, GX, Air, Neon) | Chromium | Since 10 December 2026 Opera's built-in assistants, Opera AI and Neon Chat, use a site's tools ([Opera's announcement](https://blogs.opera.com/news/2026/12/opera-is-the-first-browser-company-to-let-its-built-in-ai-work-with-websites-ai-tools-through-webmcp/)). **Not tested** with the reference builds. |
 | Vivaldi, Comet and other Chromium-based browsers | Chromium | Same engine. Comet 157 behaved like Chrome in our tests: the flag or a Chrome token exposes the tools. Its own assistant was not tested. Vivaldi is **not tested**. Don't promise a browser to a client until you have tried it. |
 | Safari | WebKit | Not supported. WebKit's standards position is "oppose". |
@@ -137,10 +137,10 @@ Tried it on your own site? Please [open an issue](https://github.com/Pacamarapro
 
 WebMCP, sitenin ziyaretçinin tarayıcısındaki yapay zeka ajanına kendi araçlarını sunmasını sağlar. Örneğin "en yakın şube hangisi", "bu ürünün ölçüleri ne" ya da "teklif formunu doldur". Ajan tahmin etmek yerine sitenin kendi içeriğinden cevap verir. Skill'in içinde canlı sitelerde yapılmış WebMCP kurulumlarından çıkan notlar var: araç tasarım kuralları, WordPress tuzakları, güvenlik kontrolü, GA4'te ölçüm, test merdiveni ve sürüm kontrol listesi.
 
-**Hangi tarayıcılarda çalışıyor (Kasım 2026; Chrome ve Opera 17 Aralık 2026):** Yalnızca Chromium tabanlı tarayıcılarda.
+**Hangi tarayıcılarda çalışıyor (Kasım 2026; Chrome, Brave ve Opera 17 Aralık 2026):** Yalnızca Chromium tabanlı tarayıcılarda.
 - **Google Chrome:** Origin trial (Chrome 149–166). Sayfada token yoksa araçları görmek için `chrome://flags/#enable-webmcp-testing` ayarını açın (otomatik testlerde Chrome'u `--enable-features=WebMCP` ile başlatın).
 - **Microsoft Edge:** Kendi origin trial'ı (Edge 150) ve kendi token'ı var. Testlerimizde geçerli bir Chrome token'ını da kabul etti.
-- **Brave:** Bugünkü sürümde (1.100) bayrakla açılıyor; testlerimizde geçerli bir Chrome token'ını kabul etti. Brave 1.102 ile (Release kanalında 5 Ocak 2027 bekleniyor) WebMCP varsayılan olarak açık olacak; Brave'in asistanı **Leo** sitenin araçlarını kullanabilecek.
+- **Brave:** Bugünkü sürümde (1.101) bayrakla açılıyor; önceki testlerimizde geçerli bir Chrome token'ını kabul etti. Brave 1.102 ile (Release kanalında 5 Ocak 2027 bekleniyor) WebMCP varsayılan olarak açık olacak; Brave'in asistanı **Leo** sitenin araçlarını kullanabilecek.
 - **Opera (One, GX, Air, Neon):** 10 Aralık 2026'dan beri yerleşik asistanları Opera AI ve Neon Chat sitenin araçlarını kullanıyor ([Opera'nın duyurusu](https://blogs.opera.com/news/2026/12/opera-is-the-first-browser-company-to-let-its-built-in-ai-work-with-websites-ai-tools-through-webmcp/)). Biz test etmedik.
 - **Vivaldi, Comet ve diğer Chromium tabanlı tarayıcılar:** Motor aynı. Comet 157 testlerimizde Chrome gibi davrandı (bayrak ya da Chrome token'ı araçları açtı); kendi asistanı test edilmedi. Vivaldi test edilmedi. Denemeden müşteriye söz vermeyin.
 - **Safari ve Firefox:** Desteklemiyor.
