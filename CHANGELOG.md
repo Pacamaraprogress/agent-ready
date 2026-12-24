@@ -2,6 +2,11 @@
 
 Weekly updates are planned. Each entry matches a [GitHub release](https://github.com/Pacamaraprogress/agent-ready/releases), whose `agent-ready.zip` is the file to upload to claude.ai or Claude Desktop.
 
+## 2026.12.25
+
+- Build counts corrected in the guide, the README and the plugin description: the notes come from nine builds (eight for WordPress, one for Next.js), six of them on live sites. The earlier texts left out one WordPress build from December.
+- Nothing else changed since 2026.12.24.
+
 ## 2026.12.24
 
 The build guide is corrected for Chrome 162 (due in Stable on 2 February 2027), which changes the new WebMCP API again and one thing in the old one. If you copied the code for both APIs from an earlier release, take the new version.

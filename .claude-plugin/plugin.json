@@ -1,7 +1,7 @@
 {
   "name": "agent-ready",
-  "version": "2026.12.24",
-  "description": "Build WebMCP tools for websites: plan, design, build, secure, measure, test and ship in-page tools for browser agents. Field notes from eight real builds.",
+  "version": "2026.12.25",
+  "description": "Build WebMCP tools for websites: plan, design, build, secure, measure, test and ship in-page tools for browser agents. Field notes from nine real builds.",
   "author": {
     "name": "Omer Evrey",
     "url": "https://github.com/Pacamaraprogress"
