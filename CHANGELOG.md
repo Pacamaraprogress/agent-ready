@@ -2,6 +2,20 @@
 
 Weekly updates are planned. Each entry matches a [GitHub release](https://github.com/Pacamaraprogress/agent-ready/releases), whose `agent-ready.zip` is the file to upload to claude.ai or Claude Desktop.
 
+## 2026.12.24
+
+The build guide is corrected for Chrome 162 (due in Stable on 2 February 2027), which changes the new WebMCP API again and one thing in the old one. If you copied the code for both APIs from an earlier release, take the new version.
+
+- **Hints have new names in the new API** (spec PR #407, 23 December 2026). `readOnlyHint: true` becomes `effectHint: 'none'`, and so on: section 2 has a table. The example code now translates them. With the earlier code the hints were lost without an error.
+- **The old API stops reading hints from Chrome 162.** Tools keep working, but an agent may ask the user before a simple lookup.
+- **Removing a tool:** Chrome 162's code reads the abort signal from the tool itself, not from a second argument. The example code now passes it in both places.
+- **Listing and calling tools:** `ToolSource` replaces `getTools()` in the spec, and `tool.execute()` gives a value instead of a JSON string.
+- **Also from the spec changes of 23 December:** the `toolactivated` and `toolcancel` events are gone from the new API, the permissions policy is now called `tool-composition`, and an error a tool throws now reaches the caller with its message.
+- **Tests:** three more checks for the new API, which gives no error when a description or a hint is missing.
+- README (English and Turkish): one sentence on the hints.
+
+Tested on the old and the new API in Chrome 161, and on stand-ins that follow Chrome 162's code and the spec. Not yet tested in a real Chrome 162.
+
 ## 2026.12.18
 
 Two corrected facts, both checked on 17 December 2026:
